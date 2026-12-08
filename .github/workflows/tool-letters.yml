@@ -19,12 +19,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/checkout@v4
-        with:
-          repository: galaxyproject/tools-iuc
-          fetch-depth: 0
-          path: tools-iuc
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -43,6 +37,12 @@ jobs:
           echo "END=$END" >> "$GITHUB_ENV"
           echo "MONTH=${START:0:7}" >> "$GITHUB_ENV"
           echo "MONTH_NAME=$(date -d "$START" '+%B %Y')" >> "$GITHUB_ENV"
+
+      - name: Clone tools-iuc (history from one month before the start date)
+        run: |
+          SINCE=$(date -d "$START -1 month" +%Y-%m-%d)
+          git clone --no-checkout --shallow-since="$SINCE" \
+            https://github.com/galaxyproject/tools-iuc tools-iuc
 
       - name: Generate newsletter
         env:
@@ -70,8 +70,8 @@ jobs:
         with:
           branch: tool-letters/${{ env.MONTH }}
           add-paths: docs/
-          commit-message: "Tool Letters: ${{ env.MONTH_NAME }}"
-          title: "Tool Letters: ${{ env.MONTH_NAME }}"
+          commit-message: "IUC Tool Letters: ${{ env.MONTH_NAME }}"
+          title: "IUC Tool Letters: ${{ env.MONTH_NAME }}"
           body: |
             Automatically generated draft for **${{ env.MONTH_NAME }}**.
 
