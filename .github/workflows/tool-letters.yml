@@ -1,0 +1,83 @@
+name: Tool Letters
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"          # 06:00 UTC on the 1st of each month
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month to generate (YYYY-MM). Leave empty for last month."
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: galaxyproject/tools-iuc
+          fetch-depth: 0
+          path: tools-iuc
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - name: Work out dates
+        run: |
+          if [ -n "${{ inputs.month }}" ]; then
+            START="${{ inputs.month }}-01"
+          else
+            START=$(date -d "$(date +%Y-%m-01) -1 month" +%Y-%m-01)
+          fi
+          END=$(date -d "$START +1 month" +%Y-%m-01)
+          echo "START=$START" >> "$GITHUB_ENV"
+          echo "END=$END" >> "$GITHUB_ENV"
+          echo "MONTH=${START:0:7}" >> "$GITHUB_ENV"
+          echo "MONTH_NAME=$(date -d "$START" '+%B %Y')" >> "$GITHUB_ENV"
+
+      - name: Generate newsletter
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p docs/letters
+          python tool_letters.py --repo tools-iuc --branch origin/main \
+            --start "$START" --end "$END" -o "docs/letters/$MONTH.md"
+
+      - name: Update index
+        run: |
+          {
+            echo "# 🧰 Tool Letters"
+            echo
+            echo "Monthly news about new and updated tools in [tools-iuc](https://github.com/galaxyproject/tools-iuc)."
+            echo
+            for f in $(ls docs/letters/*.md | sort -r); do
+              m=$(basename "$f" .md)
+              echo "- [$(date -d "$m-01" '+%B %Y')](letters/$m.html)"
+            done
+          } > docs/index.md
+
+      - name: Open pull request for review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: tool-letters/${{ env.MONTH }}
+          add-paths: docs/
+          commit-message: "Tool Letters: ${{ env.MONTH_NAME }}"
+          title: "Tool Letters: ${{ env.MONTH_NAME }}"
+          body: |
+            Automatically generated draft for **${{ env.MONTH_NAME }}**.
+
+            Reviewers, please check:
+            - [ ] Spotlight written (replace the TODO)
+            - [ ] Breaking changes confirmed or removed
+            - [ ] Descriptions read well
+
+            Merging this PR publishes the issue on the website.
