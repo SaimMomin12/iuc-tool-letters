@@ -530,7 +530,7 @@ def write_markdown(a, new_entries, updates, wrapper_fixes, removed, people):
     n_upd = sum(len(g["tool_ids"]) for g in updates)
     n_fix = sum(len(g["tool_ids"]) for g in wrapper_fixes)
 
-    out = [f"# 🧰 Tool Letters: {month}\n",
+    out = [f"# 🧰 IUC Tool Letters: {month}\n",
            f"**{n_new} new tools · {n_upd} tools updated · {n_fix} wrapper fixes · "
            f"{len(people['authors'])} contributors**\n",
            "## ✨ Spotlight\n_TODO: editor picks 1 or 2 tools_\n",
@@ -594,7 +594,8 @@ def write_markdown(a, new_entries, updates, wrapper_fixes, removed, people):
     else:
         out.append("_None detected this month._\n")
 
-    out.append(f"<details><summary>🔧 Wrapper-only fixes ({n_fix})</summary>\n")
+    out.append('<details markdown="1">')
+    out.append(f"<summary>🔧 Wrapper-only fixes ({n_fix})</summary>\n")
     for g in sorted(wrapper_fixes, key=lambda g: g["display"].lower()):
         detail = f": {'; '.join(g['changes'])}" if g["changes"] else ""
         out.append(f"- {label(g)} {g['old']} → {g['new']}{detail}")

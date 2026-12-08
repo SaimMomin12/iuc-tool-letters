@@ -1,5 +1,0 @@
-title: Tool Letters
-description: Monthly news from the Galaxy IUC tools repository
-theme: minima
-kramdown:
-  parse_block_html: true    

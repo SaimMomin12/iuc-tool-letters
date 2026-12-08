@@ -1,0 +1,40 @@
+site_name: IUC Tool Letters
+site_description: Monthly news from the Galaxy IUC tools repository
+site_url: https://saimmomin12.github.io/iuc-tool-letters/
+repo_url: https://github.com/SaimMomin12/iuc-tool-letters
+docs_dir: docs
+
+theme:
+  name: material
+  logo: assets/iuc_logo.svg
+  favicon: assets/iuc_logo.svg
+  font:
+    text: Atkinson Hyperlegible
+    code: Roboto Mono
+  palette:
+    primary: custom
+    accent: custom
+  features:
+    - toc.integrate        # puts the table of contents in the left panel
+    - navigation.top       # "back to top" button
+    - search.highlight
+
+extra_css:
+  - https://cdn.jsdelivr.net/npm/@galaxyproject/brand-tokens@0.1.0/dist/tokens.css
+  - stylesheets/iuc.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/galaxyproject/tools-iuc
+      name: tools-iuc on GitHub
+    - icon: fontawesome/solid/toolbox
+      link: https://iuc.galaxyproject.org/tools/
+      name: Browse IUC tools
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html             # renders Markdown inside <details>
+  - toc:
+      permalink: true

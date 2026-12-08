@@ -1,0 +1,103 @@
+/*
+ * IUC look for MkDocs Material, using the shared Galaxy brand tokens
+ * (@galaxyproject/brand-tokens, loaded before this file in mkdocs.yml).
+ * Hex values after each var() are fallbacks in case the CDN is unreachable.
+ */
+
+/* ---------- Material color variables ---------- */
+:root,
+[data-md-color-scheme="default"] {
+  /* Header and navigation */
+  --md-primary-fg-color:        var(--color-galaxy-primary, #25537b);
+  --md-primary-fg-color--light: var(--color-bay-of-many-700, #387dba);
+  --md-primary-fg-color--dark:  var(--color-galaxy-dark, #2c3143);
+  --md-primary-bg-color:        #ffffff;   /* header text */
+
+  /* Hover and focus (blue rather than gold, so it stays readable on light backgrounds) */
+  --md-accent-fg-color:         var(--color-bay-of-many-700, #387dba);
+
+  /* Page: same as the IUC site (Tailwind slate-50 background, slate-800 text) */
+  --md-default-bg-color:        #f8fafc;
+  --md-default-fg-color:        #1e293b;
+
+  /* Links */
+  --md-typeset-a-color:         var(--color-galaxy-primary, #25537b);
+
+  /* Inline code and search highlights */
+  --md-code-bg-color:           var(--color-bay-of-many-100, #edf4fa);
+  --md-typeset-mark-color:      rgba(255, 215, 0, 0.35);   /* galaxy gold, translucent */
+}
+
+/* ---------- Header: Galaxy dark-to-blue gradient ---------- */
+.md-header {
+  background: linear-gradient(90deg,
+              var(--color-galaxy-dark, #2c3143),
+              var(--color-galaxy-primary, #25537b));
+}
+.md-header__button.md-logo img {
+  height: 2rem;
+}
+
+/* ---------- Headings ---------- */
+.md-typeset h1,
+.md-typeset h2 {
+  color: var(--color-galaxy-dark, #2c3143);
+  font-weight: 700;
+}
+.md-typeset h2 {
+  border-bottom: 2px solid var(--color-bay-of-many-200, #cde0f0);
+  padding-bottom: 0.2em;
+}
+.md-typeset h3 {
+  color: var(--color-galaxy-primary, #25537b);
+}
+
+/* ---------- Links ---------- */
+.md-typeset a:hover {
+  color: var(--color-bay-of-many-700, #387dba);
+  text-decoration: underline;
+}
+
+/* ---------- Left panel (table of contents) ---------- */
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--color-galaxy-primary, #25537b);
+  font-weight: 700;
+}
+
+/* ---------- Tables (Version updates) ---------- */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--color-bay-of-many-200, #cde0f0);
+  font-size: 0.75rem;
+}
+.md-typeset table:not([class]) th {
+  background-color: var(--color-galaxy-primary, #25537b);
+  color: #ffffff;
+}
+.md-typeset table:not([class]) tr:nth-child(even) td {
+  background-color: var(--color-bay-of-many-50, #fdfdfe);
+}
+.md-typeset table:not([class]) tr:hover td {
+  background-color: var(--color-bay-of-many-100, #edf4fa);
+}
+
+/* ---------- Collapsible "Wrapper-only fixes" ---------- */
+.md-typeset details {
+  border-left: 4px solid var(--color-galaxy-primary, #25537b);
+  background-color: #ffffff;
+}
+.md-typeset details > summary {
+  background-color: var(--color-bay-of-many-100, #edf4fa);
+  color: var(--color-galaxy-dark, #2c3143);
+  font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+.md-footer,
+.md-footer-meta {
+  background-color: var(--color-galaxy-dark, #2c3143);
+}
+.md-footer-meta a:hover,
+.md-social__link:hover {
+  color: var(--color-galaxy-gold, #ffd700);
+}

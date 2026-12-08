@@ -55,13 +55,13 @@ jobs:
       - name: Update index
         run: |
           {
-            echo "# 🧰 Tool Letters"
+            echo "# 🧰 IUC Tool Letters"
             echo
             echo "Monthly news about new and updated tools in [tools-iuc](https://github.com/galaxyproject/tools-iuc)."
             echo
             for f in $(ls docs/letters/*.md | sort -r); do
               m=$(basename "$f" .md)
-              echo "- [$(date -d "$m-01" '+%B %Y')](letters/$m.html)"
+              echo "- [$(date -d "$m-01" '+%B %Y')](letters/$m.md)"
             done
           } > docs/index.md
 
